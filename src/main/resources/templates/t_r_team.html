@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{t_r_team.title}">Registro de equipos</title>
+</head>
+<body>
+    <h1 th:text="#{t_r_team.title}">Registro</h1>
+    <div>
+        <form name="f_r_team" action="" method="post">
+            <label for="name" th:text="#{t_r_team.f_r_team.lblname}"></label>
+            <input type="text" id="name" name="name">
+            <label for="logourl" th:text="#{t_r_team.f_r_team.lbllogourl}"></label>
+            <input type="text" id="logourl" name="logoUrl">
+            <button th:text="#{t_r_team.f_r_team.btnsend}">Enviar</button>
+        </form>
+
+
+
+    </div>
+
+</body>
+</html>
