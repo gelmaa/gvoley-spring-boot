@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar-publica" class="navbar navbar-expand-lg navbar-dark sticky-top"
+     style="background-color: #1a237e; border-bottom: 4px solid #f57c00;">
+    <div class="container">
+        <a class="navbar-brand Oswald" href="/">
+            <i class="bi bi-trophy-fill text-warning"></i> RED ACTIVA
+        </a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link text-white" href="#">INICIO</a></li>
+                <li class="nav-item ms-lg-4">
+                    <a th:href="@{/admin}" class="btn btn-warning fw-bold">ZONA CONTROL</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="sidebar-admin" class="sidebar">
+    <div class="brand-logo text-center">
+        <i class="bi bi-trophy-fill text-warning me-2"></i> RED ACTIVA
+    </div>
+    <ul class="nav flex-column mt-3">
+        <li class="nav-item">
+            <a th:href="@{/admin}" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Mi Tablero</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/calendario}" class="nav-link"><i class="bi bi-calendar3 me-2"></i> Cuadrar Jornadas</a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
