@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RED ACTIVA - Panel de Control</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+
+<div th:replace="~{common/layout :: sidebar-admin}"></div>
+
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Panel Principal</h2>
+            <p class="text-muted">Torneo Apertura 2024 - Liga Máster</p>
+        </div>
+        <div class="dropdown">
+            <button class="btn btn-outline-dark dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-1"></i> Administrador
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Mi Perfil</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item text-danger" href="#">Cerrar Sesión</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="p-3 bg-white rounded shadow-sm d-flex align-items-center">
+                <div class="icon-box mb-0 me-3"><i class="bi bi-shield-shaded fs-4"></i></div>
+                <div><h4 class="mb-0 fw-bold">12</h4>
+                    <p class="text-muted mb-0Small">Equipos</p></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="p-3 bg-white rounded shadow-sm d-flex align-items-center">
+                <div class="icon-box mb-0 me-3 text-success"><i class="bi bi-play-circle fs-4"></i></div>
+                <div><h4 class="mb-0 fw-bold">08</h4>
+                    <p class="text-muted mb-0Small">Hoy</p></div>
+            </div>
+        </div>
+    </div>
+
+    <h4 class="mb-4">Módulos de Gestión Técnica</h4>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card admin-card h-100">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-3 text-primary"><i class="bi bi-journal-check fs-2"></i></div>
+                    <h5>Gestión de Torneos</h5>
+                    <p class="text-muted small">Crea nuevos torneos (Apertura/Clausura), define fechas globales y
+                        estados de inscripción.</p>
+                    <button class="btn btn-naranja mt-auto">Administrar Torneos</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card admin-card h-100">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-3 text-primary"><i class="bi bi-layers fs-2"></i></div>
+                    <h5>Categorías</h5>
+                    <p class="text-muted small">Configura niveles: Máster A, B, Juvenil o Mixto. Define límites de edad
+                        o nivel técnico.</p>
+                    <button class="btn btn-naranja mt-auto">Configurar Niveles</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card admin-card h-100">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-3 text-primary"><i class="bi bi-person-lines-fill fs-2"></i></div>
+                    <h5>Equipos y Jugadores</h5>
+                    <p class="text-muted small">Registra nóminas, sube fotos de carnets y gestiona las transferencias
+                        entre clubes.</p>
+                    <a th:href="@{/admin/team}" class="btn btn-naranja mt-auto">Gestionar Registros</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card admin-card h-100">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-3 text-primary"><i class="bi bi-map fs-2"></i></div>
+                    <h5>Sedes y Canchas</h5>
+                    <p class="text-muted small">Administra los complejos deportivos y el número de canchas disponibles
+                        por sede.</p>
+                    <button class="btn btn-naranja mt-auto">Ver Sedes</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card admin-card h-100">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-3 text-primary"><i class="bi bi-shield-check fs-2"></i></div>
+                    <h5>Reglas del Torneo</h5>
+                    <p class="text-muted small">Define criterios de desempate (Set ratio, Point ratio) y el reglamento
+                        disciplinario.</p>
+                    <button class="btn btn-naranja mt-auto">Editar Reglamento</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card admin-card h-100">
+                <div class="card-body d-flex flex-column p-4">
+                    <div class="mb-3 text-primary"><i class="bi bi-trophy fs-2"></i></div>
+                    <h5>Tabla de Posiciones</h5>
+                    <p class="text-muted small">Visualiza el standing en tiempo real. Auditoría de puntos y corrección
+                        de promedios.</p>
+                    <button class="btn btn-naranja mt-auto">Revisar Standing</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -11,6 +11,6 @@ public class AdminController {
     @GetMapping("/admin")
     public String showTAdmin(){
         log.info("[showTAdmin]");
-        return "t_admin";
+        return "admin/t_admin";
     }
 }

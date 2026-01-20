@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Red Activa | Detalle de Equipo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{common/layout :: sidebar-admin}"></div>
+
+<div class="main-content">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a th:href="@{/admin/equipos}">Equipos</a></li>
+      <li class="breadcrumb-item active">Lobos del Sur</li>
+    </ol>
+  </nav>
+
+  <div class="card admin-card bg-dark text-white mb-4 border-0">
+    <div class="card-body p-4 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center">
+        <div class="bg-warning text-dark rounded-circle me-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+          <i class="bi bi-shield-shaded fs-1"></i>
+        </div>
+        <div>
+          <h1 class="Oswald mb-0">LOBOS DEL SUR</h1>
+          <span class="badge bg-primary">CATEGORÍA MÁSTER A</span>
+          <span class="ms-3 text-secondary"><i class="bi bi-person-fill"></i> Delegado: Ricardo Gómez</span>
+        </div>
+      </div>
+      <div class="text-end">
+        <button class="btn btn-naranja" data-bs-toggle="modal" data-bs-target="#modalNuevoJugador">
+          <i class="bi bi-person-plus-fill me-2"></i> AGREGAR JUGADOR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="Oswald mb-4 section-separator">NÓMINA OFICIAL</h4>
+
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-4">
+      <div class="card admin-card h-100 border-top border-4 border-success">
+        <div class="card-body">
+          <div class="d-flex align-items-start">
+            <div class="flex-shrink-0">
+              <img src="https://ui-avatars.com/api/?name=Juan+Perez&background=random" class="rounded shadow-sm" style="width: 80px; height: 100px; object-fit: cover;">
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <div class="float-end">
+                <span class="badge bg-success-subtle text-success">HABILITADO</span>
+              </div>
+              <h5 class="fw-bold mb-1">JUAN PÉREZ</h5>
+              <p class="text-muted small mb-1"><i class="bi bi-card-heading me-1"></i> RUT: 12.345.678-9</p>
+              <p class="mb-0 fs-4 fw-bold text-primary">#10</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent d-flex justify-content-between">
+          <button class="btn btn-sm btn-link text-decoration-none p-0"><i class="bi bi-eye"></i> Ver Carnet</button>
+          <div>
+            <button class="btn btn-sm btn-outline-secondary border-0"><i class="bi bi-pencil"></i></button>
+            <button class="btn btn-sm btn-outline-danger border-0"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+      <div class="card admin-card h-100 border-top border-4 border-warning">
+        <div class="card-body">
+          <div class="d-flex align-items-start">
+            <div class="flex-shrink-0">
+              <div class="bg-light rounded d-flex align-items-center justify-content-center" style="width: 80px; height: 100px;">
+                <i class="bi bi-camera text-muted fs-2"></i>
+              </div>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <div class="float-end">
+                <span class="badge bg-warning-subtle text-warning">PTE. DOCUMENTO</span>
+              </div>
+              <h5 class="fw-bold mb-1">MARCOS DÍAZ</h5>
+              <p class="text-muted small mb-1"><i class="bi bi-card-heading me-1"></i> RUT: 15.222.333-K</p>
+              <p class="mb-0 fs-4 fw-bold text-primary">#04</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent">
+          <button class="btn btn-sm btn-warning w-100"><i class="bi bi-upload me-2"></i>SUBIR FOTO CARNET</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalNuevoJugador" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content border-0">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title Oswald">INSCRIBIR JUGADOR EN NÓMINA</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form>
+          <div class="row">
+            <div class="col-md-4 mb-3 text-center">
+              <div class="border rounded p-4 bg-light mb-2 d-flex align-items-center justify-content-center" style="height: 200px;">
+                <i class="bi bi-image fs-1 text-muted"></i>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-secondary">Subir Foto Perfil</button>
+            </div>
+            <div class="col-md-8">
+              <div class="mb-3">
+                <label class="form-label fw-bold">Nombre Completo</label>
+                <input type="text" class="form-control" placeholder="Ej: Roberto Carlos">
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">DNI / RUT</label>
+                  <input type="text" class="form-control">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Número de Camiseta</label>
+                  <input type="number" class="form-control" placeholder="0-99">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">Fecha de Nacimiento</label>
+                <input type="date" class="form-control">
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">CERRAR</button>
+        <button type="button" class="btn btn-naranja px-4">REGISTRAR JUGADOR</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

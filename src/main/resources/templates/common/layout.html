@@ -22,18 +22,60 @@
     </div>
 </nav>
 
-<div th:fragment="sidebar-admin" class="sidebar">
+<div th:fragment="sidebar-admin" class="sidebar d-flex flex-column">
     <div class="brand-logo text-center">
         <i class="bi bi-trophy-fill text-warning me-2"></i> RED ACTIVA
     </div>
-    <ul class="nav flex-column mt-3">
+
+    <div class="px-3 mb-3 mt-2">
+        <label class="text-uppercase fw-bold d-block" style="font-size: 0.65rem; letter-spacing: 1px;">
+            Torneo en Gestión:
+        </label>
+        <select class="form-select form-select-sm selector-torneo">
+            <option selected>Apertura 2024 - Máster</option>
+            <option>Copa Navidad 2024</option>
+            <option>Juvenil Sub-18</option>
+        </select>
+    </div>
+
+    <ul class="nav flex-column">
         <li class="nav-item">
-            <a th:href="@{/admin}" class="nav-link"><i class="bi bi-speedometer2 me-2"></i> Mi Tablero</a>
+            <a th:href="@{/admin}" class="nav-link active"><i class="bi bi-speedometer2 me-2"></i> Mi Tablero</a>
         </li>
         <li class="nav-item">
-            <a th:href="@{/admin/calendario}" class="nav-link"><i class="bi bi-calendar3 me-2"></i> Cuadrar Jornadas</a>
+            <a th:href="@{/admin/torneos}" class="nav-link"><i class="bi bi-journal-plus me-2"></i> Gestión de Torneos</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/categorias}" class="nav-link"><i class="bi bi-tags me-2"></i> Categorías</a>
+        </li>
+
+        <hr class="opacity-25">
+
+        <li class="nav-item">
+            <a th:href="@{/admin/jornadas}" class="nav-link"><i class="bi bi-calendar3 me-2"></i> Organización de Jornadas</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/equipos}" class="nav-link"><i class="bi bi-people-fill me-2"></i> Equipos y Jugadores</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/sedes}" class="nav-link"><i class="bi bi-geo-alt-fill me-2"></i> Sedes y Canchas</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/resultados}" class="nav-link"><i class="bi bi-clipboard-data me-2"></i> Resultados</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/posiciones}" class="nav-link"><i class="bi bi-table me-2"></i> Tabla de Posiciones</a>
+        </li>
+        <li class="nav-item">
+            <a th:href="@{/admin/reglas}" class="nav-link"><i class="bi bi-file-earmark-ruled me-2"></i> Reglas del Torneo</a>
         </li>
     </ul>
+
+    <div class="mt-auto p-3">
+        <a th:href="@{/}" class="btn btn-outline-light w-100 btn-sm" style="font-size: 0.8rem;">
+            <i class="bi bi-box-arrow-left me-2"></i> SALIR AL PORTAL
+        </a>
+    </div>
 </div>
 
 </body>
